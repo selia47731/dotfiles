@@ -5,7 +5,7 @@
     zsh = {
       enable = true;
 
-      enableCompletion = true;
+      enableCompletion = false;
 
       initContent = ''
         PS1="selia %1~ %# "
@@ -33,10 +33,20 @@
         export ZENO_GIT_TREE="eza --tree"
         export ZENO_DISABLE_EXECUTE_CACHE_COMMAND=1
         export ZENO_DISABLE_BUILTIN_COMPLETION=1
+
+        # Completion
+        zinit wait luwait lucid atload"zicompinit; zicdreplay" for \
+          zdharma-continuum/null
+
+        #zeno
         zinit ice lucid depth"1" blockf
         zinit light yuki-yano/zeno.zsh
+
+        # Fast Syntax Highlighting
         zinit light zdharma-continuum/fast-syntax-highlighting
         export FAST_SYNTAX_HIGHLIGHTING_THEME="$HOME/.config/zsh/fsh-themes/aardvark-blue.fast-theme"
+
+        # Keybindings
         bindkey ' ' zeno-auto-snippet
         bindkey '^m' zeno-auto-snippet-and-accept-line
         bindkey '^i' zeno-completion
