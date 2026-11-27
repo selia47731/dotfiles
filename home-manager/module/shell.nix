@@ -35,7 +35,7 @@
         export ZENO_DISABLE_BUILTIN_COMPLETION=1
 
         # Completion
-        zinit wait luwait lucid atload"zicompinit; zicdreplay" for \
+        zinit wait wait lucid atload"zicompinit; zicdreplay" for \
           zdharma-continuum/null
 
         #zeno
