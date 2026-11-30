@@ -1,4 +1,4 @@
-{ user, hostPlatform, self, nixpkgs, ... }:
+{ user, hostPlatform, homeDirectory, self, nixpkgs, ... }:
 
 {
   system = {
@@ -8,12 +8,14 @@
     configurationRevision = self.rev or self.dirtyRev or null;
   };
 
-  users.users.${user}.home = "/Users/${user}";
+  users.users.${user}.home = homeDirectory;
 
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
-
-  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs = {
+    config.allowUnfree = true;
+    inherit hostPlatform;
+  };
 }

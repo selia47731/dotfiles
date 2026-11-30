@@ -48,22 +48,30 @@
       	  homeDirectory = "/home/selia";
       	};
       };
-    in {
-      darwinConfigurations.${hosts.mac.hostname} =
-        nix-darwin.lib.darwinSystem {
-          specialArgs = {
-          inherit self;
-          inherit (hosts.mac) user hostPlatform homeDirectory;
+    mkDarwin = host: nix-darwin.lib.darwinSystem {
+      specialArgs = {
+        inherit self;
+        inherit (host) user hostPlatform homeDirectory;
+      };
+
+      modules = [
+        ./nix-darwin
+
+        home-manager.darwinModules.home-manager
+        {
+          home-manager.extraSpecialArgs = {
+            inherit self;
+            inherit (host) user hostPlatform homeDirectory;
           };
+        }
 
-          modules = [
-            ./nix-darwin
-
-            home-manager.darwinModules.home-manager
-            nix-homebrew.darwinModules.nix-homebrew
-
-          ];
-        };
+        nix-homebrew.darwinModules.nix-homebrew
+      ];
+    };
+    in {
+      darwinConfigurations = {
+        ${hosts.mac.hostname} = mkDarwin hosts.mac;
+      };
 
       nixosConfigurations.${hosts.nixos-arm64.hostname} =
         nixpkgs.lib.nixosSystem {
