@@ -1,0 +1,286 @@
+[[plugins]]
+repo = 'vim-denops/denops.vim'
+
+[[plugins]]
+repo = 'nvim-lua/plenary.nvim'
+
+# colorscheme
+[[plugins]]
+repo = 'scottmckendry/cyberdream.nvim'
+lua_source = '''
+require("plugins.cyberdream-config").setup()
+'''
+
+[[plugins]]
+repo = 'nvim-lualine/lualine.nvim'
+depends = ['nvim-web-devicons']
+
+[[plugins]]
+repo = 'nvim-tree/nvim-web-devicons'
+
+# Completion
+[[plugins]]
+repo = 'Shougo/ddc.vim'
+depends = ['denops.vim']
+lua_source = '''
+require("plugins.ddc-config").setup()
+'''
+
+[[plugins]]
+repo = 'Shougo/ddc-ui-native'
+
+[[plugins]]
+repo = 'Shougo/ddc-source-around'
+
+[[plugins]]
+repo = 'Shougo/ddc-source-lsp'
+
+[[plugins]]
+repo = 'Shougo/ddc-source-copilot'
+
+[[plugins]]
+repo = 'Shougo/ddc-buffer'
+
+[[plugins]]
+repo = 'Shougo/ddc-filter-matcher_head'
+
+[[plugins]]
+repo = 'Shougo/ddc-filter-sorter_rank'
+
+[[plugins]]
+repo = 'Shougo/ddc-filter-converter_remove_overlap'
+
+
+[[plugins]]
+repo = 'Shougo/ddu.vim'
+depends = [
+  'ddu-ui-ff',
+  'ddu-kind-file',
+  'ddu-source-file_rec',
+  'ddu-source-rg',
+  'ddu-filter-matcher_substring',
+  'ddu-filter-converter_devicon',
+  'vim-kensaku',
+  'ddu-filter-kensaku',
+]
+lua_source = '''
+require("plugins.ddu-config").setup()
+'''
+
+[[plugins]]
+repo = 'Shougo/ddu-ui-ff'
+
+[[plugins]]
+repo = 'Shougo/ddu-kind-file'
+
+[[plugins]]
+repo = 'Shougo/ddu-source-file_rec'
+
+[[plugins]]
+repo = 'Shougo/ddu-source-rg'
+
+[[plugins]]
+repo = 'Shougo/ddu-filter-matcher_substring'
+
+[[plugins]]
+repo = 'uga-rosa/ddu-filter-converter_devicon'
+
+[[plugins]]
+repo = 'Milly/ddu-filter-kensaku'
+
+# Completion dependencies
+[[plugins]]
+repo = 'neovim/nvim-lspconfig'
+
+[[plugins]]
+repo = 'zbirenbaum/copilot.lua'
+lua_source = '''
+require("plugins.copilot-config").setup()
+'''
+
+
+# SKK dependencies
+[[plugins]]
+repo = 'vim-skk/skkeleton'
+depends = ['denops.vim']
+lua_source = '''
+require("plugins.skkeleton-config").setup()
+'''
+
+[[plugins]]
+repo = 'NI57721/skkeleton-state-popup'
+depends = ['skkeleton']
+lua_source = '''
+require("plugins.skkeleton-config").state_popup()
+'''
+
+[[plugins]]
+repo = 'NI57721/skkeleton-henkan-highlight'
+depends = ['skkeleton']
+lua_source = '''
+require("plugins.skkeleton-config").henkan_highlight()
+'''
+
+[[plugins]]
+repo = 'lambdalisue/vim-kensaku'
+depends = [
+  'denops.vim',
+  'vim-kensaku-command'
+]
+lua_source = '''
+require("plugins.kensaku-config").setup()
+'''
+
+[[plugins]]
+repo = 'lambdalisue/vim-kensaku-command'
+
+
+[[plugins]]
+repo = 'glacambre/firenvim'
+lua_post_source = '''
+if vim.g.started_by_firenvim == nil then
+  vim.fn['firenvim#install'](0)
+end
+'''
+
+
+# Oil
+[[plugins]]
+repo = 'stevearc/oil.nvim'
+depends = [
+  'nvim-web-devicons',
+  'oil-git-status.nvim',
+]
+lua_source = '''
+require("plugins.oil-config").setup()
+'''
+
+[[plugins]]
+repo = 'refractalize/oil-git-status.nvim'
+
+
+[[plugins]]
+repo = 'nvim-treesitter/nvim-treesitter'
+rev = 'main'
+lua_source = '''
+require("plugins.treesitter-config").setup()
+'''
+
+# Snacks
+[[plugins]]
+repo = 'folke/snacks.nvim'
+depends = ['md-render.nvim']
+lua_source = '''
+require("plugins.snacks-config").setup()
+'''
+
+[[plugins]]
+repo = 'delphinus/md-render.nvim'
+depends = [
+  'budoux.lua',
+  'nvim-web-devicons',
+]
+lua_source = '''
+vim.keymap.set("n", "<Leader>md", "<cmd>MdRender auto<CR>")
+'''
+
+[[plugins]]
+repo = 'delphinus/budoux.lua'
+rev = '*'
+
+[[plugins]]
+repo = 'urugus/skkeleton-snacks'
+depends = [
+  'skkeleton',
+  'snacks.nvim',
+]
+lua_source = '''
+require("skkeleton_snacks").setup()
+'''
+
+
+# Noice
+[[plugins]]
+repo = 'folke/noice.nvim'
+depends = [
+  'nui.nvim',
+  'nvim-notify',
+  'nvim-treesitter',
+]
+lua_source = '''
+require("plugins.noice-config").setup()
+'''
+
+[[plugins]]
+repo = 'rcarriga/nvim-notify'
+
+[[plugins]]
+repo = 'MunifTanjim/nui.nvim'
+
+[[plugins]]
+repo = 'olimorris/codecompanion.nvim'
+depends = [
+  'plenary.nvim',
+  'nvim-treesitter',
+  'snacks.nvim',
+]
+lua_source = '''
+require("plugins.codecompanion-config").setup()
+'''
+
+[[plugins]]
+repo = 'akinsho/toggleterm.nvim'
+lua_source = '''
+require("plugins.toggleterm-config").setup()
+'''
+
+# TeX
+[[plugins]]
+repo = 'lervag/vimtex'
+rev = 'v2.17'
+lua_source = '''
+require("plugins.vimtex-config").setup()
+'''
+
+# Marp
+[[plugins]]
+repo = 'nwiizo/marp.nvim'
+lua_source = '''
+require("plugins.marp-config").setup()
+'''
+
+
+[[plugins]]
+repo = 'windwp/nvim-autopairs'
+on_event = 'InsertEnter'
+lua_source = '''
+require("plugins.autopairs-config").setup()
+'''
+
+[[plugins]]
+repo = 'm-demare/hlargs.nvim'
+
+[[plugins]]
+repo = 'nekowasabi/hellshake-yano.vim'
+depends = ['denops.vim']
+lua_source = '''
+require("plugins.hellshake-yano-config").setup()
+'''
+
+[[plugins]]
+repo = 'mrjones2014/smart-splits.nvim'
+lua_source = '''
+require("plugins.smart-splits-config").setup()
+'''
+
+[[plugins]]
+repo = 'mcauley-penney/tidy.nvim'
+lua_source = '''
+require("tidy").setup()
+'''
+
+[[plugins]]
+repo = 'folke/which-key.nvim'
+lua_source = '''
+require("plugins.which-key-config").setup()
+'''

@@ -59,27 +59,28 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   end
 })
 
--- lazy.nvim settings
-require("config.lazy")
+
+require("config.dpp")
+
 
 -- nvim colorscheme settings
-local term_program = vim.env.TERM_PROGRAM
-vim.opt.background = "dark"
-vim.cmd("colorscheme cyberdream")
-vim.opt.termguicolors = true
-vim.opt.winblend = 10
-vim.opt.pumblend = 7
-vim.cmd('highlight Normal guibg=NONE')
+ local term_program = vim.env.TERM_PROGRAM
+ vim.opt.background = "dark"
+ vim.cmd("colorscheme cyberdream")
+ vim.opt.termguicolors = true
+ vim.opt.winblend = 10
+ vim.opt.pumblend = 7
+ vim.cmd('highlight Normal guibg=NONE')
 
 
--- firenvim settings
-if vim.g.started_by_firenvim == true then
-  vim.opt.signcolumn = 'no'
-  vim.opt.laststatus = 0
-  vim.opt.cursorline = false
-  vim.opt.fillchars:append({eob = " "})
-  vim.cmd("colorscheme cyberdream")
-end
+ -- firenvim settings
+-- if vim.g.started_by_firenvim == true then
+--   vim.opt.signcolumn = 'no'
+--   vim.opt.laststatus = 0
+--   vim.opt.cursorline = false
+--   vim.opt.fillchars:append({eob = " "})
+--   vim.cmd("colorscheme cyberdream")
+-- end
 
 
 
