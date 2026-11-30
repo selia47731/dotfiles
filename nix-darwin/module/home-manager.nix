@@ -10,6 +10,6 @@
     inherit user homeDirectory;
     };
 
-    users.selia = import ../../home-manager/home.nix;
+    users.${user} = import ../../home-manager/home.nix;
   };
 }
