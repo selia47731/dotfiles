@@ -41,12 +41,12 @@
           homeDirectory = "/home/selia";
         };
 
-	nixos-x86-64 = {
-	  system = "x86_64-linux";
-	  user = "selia";
-	  hostname = "nixos";
-	  homeDirectory = "/home/selia";
-	};
+      	nixos-x86-64 = {
+      	  system = "x86_64-linux";
+      	  user = "selia";
+      	  hostname = "nixos";
+      	  homeDirectory = "/home/selia";
+      	};
       };
     in {
       darwinConfigurations.${hosts.mac.hostname} =
