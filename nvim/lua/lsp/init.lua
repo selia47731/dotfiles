@@ -1,7 +1,7 @@
 -- lsp configurations
 
 vim.lsp.config('*', {
-  capabilities = require("ddc_souce_lsp").make_client_capabilities(),
+  capabilities = require("ddc_source_lsp").make_client_capabilities(),
 })
 
 local lua_ls = require("lsp.lua_ls")
