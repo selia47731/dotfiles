@@ -1,6 +1,10 @@
 local M = {}
 
 function M.setup()
+  vim.opt.runtimepath:prepend(
+      vim.fn.expand("~/.cache/nvim/dpp/repos/github.com/nvim-treesitter/nvim-treesitter_main/runtime")
+  )
+
   local ts = require("nvim-treesitter")
 
   ts.setup({
@@ -22,17 +26,8 @@ function M.setup()
       vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
       vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
-      if pcall(vim.treesitter.language.add, lang) then
-        pcall(vim.treesitter.start, event.buf)
-        return
-      end
-
-      ts.install({ lang }, function()
-        vim.schedule(function()
-          pcall(vim.treesitter.start, event.buf)
-        end)
-      end)
-    end,
+      pcall(vim.treesitter.start, event.buf)
+    end
   })
 end
 
