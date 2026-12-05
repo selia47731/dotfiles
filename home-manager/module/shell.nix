@@ -10,9 +10,7 @@
       initContent = ''
         PS1="selia %1~ %# "
 
-        if [[ "$TERM_PROGRAM" == "WezTerm" ]]; then
-          export LSCOLORS="exfxcxdxbxegedabagacad"
-        fi
+        export LSCOLORS="exfxcxdxbxegedabagacad"
 
         cde() {
           local last_cmd=$(fc -ln -1)
