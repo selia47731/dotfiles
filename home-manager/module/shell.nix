@@ -54,7 +54,10 @@
         bindkey '^x^m' accept-line
         bindkey '^x^z' zeno-toggle-auto-snippet
         bindkey '^r' zeno-history-selection
-      '';
+      ''
+      ++ lib.optionalString pkgs.stdenv.isLinux ''
+        export ZENO_DISABLE_SOCK=1
+      ''
     };
 
     fish = {
@@ -107,6 +110,9 @@
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
       glpk
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      wl-clipboard
     ];
 
     sessionPath = [
