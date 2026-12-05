@@ -49,6 +49,16 @@
     LC_TIME = "ja_JP.UTF-8";
   };
 
+  # Set font
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      sansSerif = [ "Noto Sans CJK JP" ];
+      serif = [ "Noto Serif CJK JP" ];
+      monospace = [ "Noto Sans CJ JP" ];
+    };
+  };
+
   # Display manager
   services.displayManager.ly.enable = true;
 
