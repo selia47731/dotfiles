@@ -61,8 +61,18 @@
     fish = {
       enable = true;
 
+      shellAbbrs = {
+        vi = "nvim";
+
+        tree = "eza --tree";
+        lt = "eza --tree --level=2";
+        ll = "eza -l --group-directories-first";
+        la = "eza -la --group-directories-first";
+      };
+
       interactiveShellInit = ''
         set fish_greeting
+        map f1 copy_last_command_output
       '';
 
     };
@@ -72,7 +82,6 @@
     eza = {
       enable = true;
       enableZshIntegration = true;
-      enableFishIntegration = true;
     };
 
     fzf = {
