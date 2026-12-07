@@ -1,4 +1,4 @@
-{ user, hostPlatform, homeDirectory, self, nixpkgs, ... }:
+{ user, hostPlatform, homeDirectory, self, nixpkgs, pkgs, ... }:
 
 {
   system = {
@@ -8,7 +8,15 @@
     configurationRevision = self.rev or self.dirtyRev or null;
   };
 
-  users.users.${user}.home = homeDirectory;
+  programs.fish.enable = true;
+  environment.shells = [
+    pkgs.fish
+  ];
+  users.users.${user} = {
+    shell = pkgs.fish;
+
+    home = homeDirectory;
+  };
 
   nix.settings.experimental-features = [
     "nix-command"

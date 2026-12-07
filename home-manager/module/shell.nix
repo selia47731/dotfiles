@@ -64,17 +64,71 @@
       shellAbbrs = {
         vi = "nvim";
 
+        # Git
+        st = "git status";
+        ga = "git add";
+        gc = "git commit";
+        gps = "git push";
+        gpl = "git pull";
+
+        # eza
         tree = "eza --tree";
         lt = "eza --tree --level=2";
         ll = "eza -l --group-directories-first";
         la = "eza -la --group-directories-first";
+
+        # Date
+        date = "LANG=C date '+%a %b %e %T %Z %Y'";
       };
 
       interactiveShellInit = ''
         set fish_greeting
-        map f1 copy_last_command_output
       '';
 
+      plugins = [
+        {
+          name = "fzf-fish";
+          src = pkgs.fishPlugins.fzf-fish.src;
+        }
+      ];
+    };
+
+    starship = {
+      enable = true;
+      enableZshIntegration = false;
+      enableFishIntegration = true;
+
+      settings = {
+        add_newline = true;
+
+        directory = {
+          truncation_length = 3;
+          truncate_to_repo = true;
+          style = "bold cyan";
+        };
+
+        git_branch = {
+          format = "[$symbol$branch]($style) ";
+        };
+
+        git_status = {
+          disabled = false;
+        };
+
+        cmd_duration = {
+          min_time = 500;
+          format = "[$duration]($style) ";
+        };
+
+        nix_shell = {
+          disabled = false;
+        };
+
+        character = {
+          success_symbol = "[❯](bold green)";
+          error_symbol = "[❯](bold red)";
+        };
+      };
     };
 
     bat.enable = true;
